@@ -13,10 +13,4 @@ public class EmailRequest {
     @NotBlank(message = "Informe o seu E-Mail")
     private String to;
 
-    @NotBlank(message = "Adicione o assunto do E-Mail")
-    private String subject;
-
-    @NotBlank(message = "Adicione uma mensagem para o E-Mail")
-    private String body;
-
 }

@@ -11,15 +11,22 @@ import org.springframework.stereotype.Service;
 public class EmailService {
 
     private final JavaMailSender javaMailSender;
+    private final CodigoService codigoService;
 
     public void enviarEmail(EmailRequest request) {
+
+        String codigo = codigoService.gerarCodigo();
+        codigoService.armazenarCodigo(request.getTo(), codigo);
 
         SimpleMailMessage message = new SimpleMailMessage();
 
         message.setFrom("mailsender.nigon@gmail.com");
         message.setTo(request.getTo());
-        message.setSubject(request.getSubject());
-        message.setText(request.getBody());
+
+        message.setSubject("Seu código de verificação");
+        message.setText("Olá! Seu código de verificação é: " + codigo
+                + "\n\nEsse código é válido por 5 minutos. Não compartilhe com ninguém.");
+
         javaMailSender.send(message);
     }
 
